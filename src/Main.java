@@ -9,32 +9,25 @@ public class Main {
         task();
     }
 
-    public static BufferedReader getReader(File file)
-    {
-        try
-        {
+    public static BufferedReader getReader(File file) {
+        try {
             return new BufferedReader(new FileReader(file));
         }
-        catch(FileNotFoundException e)
-        {
+        catch(FileNotFoundException e) {
             System.out.println("Failed to find file!");
             return null;
         }
     }
 
-    public static BufferedWriter getWriter(File file, boolean append)
-    {
-        try
-        {
+    public static BufferedWriter getWriter(File file, boolean append) {
+        try {
             return new BufferedWriter(new FileWriter(file, append));
         }
-        catch(FileNotFoundException e)
-        {
+        catch(FileNotFoundException e) {
             System.out.println("File not found!");
             return null;
         }
-        catch(IOException e)
-        {
+        catch(IOException e) {
             System.out.println("Couldn't write to the file.");
             return null;
         }
@@ -67,20 +60,17 @@ public class Main {
         }
 
         List<Engineer> engineers = new ArrayList<>();
-        engineerReader.lines().forEach(str ->
-        {
+        engineerReader.lines().forEach(str -> {
             String[] vals = str.split("[ ,.:;-?!]+");
             if (vals.length != 4) {
                 String er = String.format("Must have 4, has %d", vals.length);
-                throw new RuntimeException(
-                        "Engineer entry does not have the correct amount of parameters! \n" + er);
-            } else engineers.add(
-                    new Engineer(Integer.parseInt(vals[0]), vals[1], vals[2], vals[3]));
+                throw new RuntimeException("Engineer entry does not have the correct amount of parameters! \n" + er);
+            }
+            else engineers.add(new Engineer(Integer.parseInt(vals[0]), vals[1], vals[2], vals[3]));
         });
 
         List<Specialist> specialists = new ArrayList<>();
-        specialistReader.lines().forEach(str ->
-        {
+        specialistReader.lines().forEach(str -> {
             String[] vals = str.split("[ ,.:;-?!]+");
             if (vals.length != 3) {
                 String er = String.format("Must have 3, has %d", vals.length);
@@ -90,8 +80,7 @@ public class Main {
         });
 
         List<Worker> workers = new ArrayList<>();
-        workerReader.lines().forEach(str ->
-        {
+        workerReader.lines().forEach(str -> {
             String[] vals = str.split("[ ,.:;-?!]+");
             if (vals.length != 3) {
                 String er = String.format("Must have 3, has %d", vals.length);
@@ -114,7 +103,8 @@ public class Main {
                     writer.write(person.Show());
                 writer.close();
                 System.out.println("Finished Writing to output.txt!");
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 System.out.println("An error occured while writing to output.txt!");
             }
         }
